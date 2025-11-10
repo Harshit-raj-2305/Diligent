@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:6
+        ports: ["27017:27017"]
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")' || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      MONGO_URI: mongodb://localhost:27017/diligent_ci
+      JWT_ACCESS_SECRET: test_access
+      JWT_REFRESH_SECRET: test_refresh
+      CLIENT_ORIGIN: http://localhost:3000
+      NEXT_PUBLIC_API_BASE: http://localhost:4000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - run: npm install
+      - name: Build server
+        run: npm --workspace apps/server run build
+      - name: Run backend tests
+        run: npm --workspace apps/server test -- --runInBand
+      - name: Build web
+        run: npm --workspace apps/web run build
+      - name: Run frontend tests
+        run: npm --workspace apps/web test -- --watch=false
+
+

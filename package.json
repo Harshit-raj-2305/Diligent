@@ -1,0 +1,30 @@
+{
+  "name": "diligent-ecommerce",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web",
+    "apps/server",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm-run-all -p dev:*",
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:server": "npm --workspace apps/server run dev",
+    "build": "npm-run-all build:*",
+    "build:web": "npm --workspace apps/web run build",
+    "build:server": "npm --workspace apps/server run build",
+    "test": "npm-run-all -p test:*",
+    "test:web": "npm --workspace apps/web test -- --watch=false",
+    "test:server": "npm --workspace apps/server test -- --runInBand",
+    "seed": "npm --workspace apps/server run seed",
+    "lint": "echo \"Add linters per workspace\"",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down -v"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5"
+  }
+}
+
+

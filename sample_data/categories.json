@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Chairs",
+    "slug": "chairs"
+  },
+  {
+    "name": "Tables",
+    "slug": "tables"
+  },
+  {
+    "name": "Lighting",
+    "slug": "lighting"
+  },
+  {
+    "name": "Sofas",
+    "slug": "sofas"
+  },
+  {
+    "name": "Storage",
+    "slug": "storage"
+  },
+  {
+    "name": "Desks",
+    "slug": "desks"
+  }
+]
+

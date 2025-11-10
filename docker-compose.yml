@@ -1,0 +1,36 @@
+version: "3.8"
+services:
+  mongo:
+    image: mongo:6
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+  server:
+    build: ./apps/server
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - MONGO_URI=mongodb://mongo:27017/diligent
+      - JWT_ACCESS_SECRET=change_me_access
+      - JWT_REFRESH_SECRET=change_me_refresh
+      - CLIENT_ORIGIN=http://localhost:3000
+      - NODE_ENV=development
+    depends_on:
+      - mongo
+  web:
+    build: ./apps/web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_BASE=http://localhost:4000
+    depends_on:
+      - server
+volumes:
+  mongo_data:
+
+
